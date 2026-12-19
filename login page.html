@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | WEAR WORLD</title>
+
+  <!-- Bootstrap 5 CSS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f9f7f2;
+      --terracotta: #c25f40;
+      --navy: #1a2c4e;
+      --ink: #111827;
+      --muted: #5b6475;
+      --line: #dcd6c8;
+    }
+
+    html, body { height: 100%; }
+    body {
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-35px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(40px); }  to { opacity: 1; transform: translateY(0); } }
+    @keyframes spinY  { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+    @keyframes shake  { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-9px); } 40%,80% { transform: translateX(9px); } }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      background: rgba(249,247,242,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+      animation: dropIn .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .navbar-brand { color: var(--navy); font-weight: 800; letter-spacing: 1.5px; line-height: 1.1; }
+    .navbar-brand i { display: inline-block; animation: spinY 8s linear infinite; }
+    .navbar-brand small { display: block; font-size: .55rem; font-weight: 500; letter-spacing: 1.4px; color: var(--muted); }
+    .nav-link { color: var(--ink); font-weight: 500; margin: 0 6px; position: relative; transition: color .3s, transform .3s; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 50%; bottom: 2px;
+      width: 0; height: 2px; background: var(--terracotta); transition: all .3s;
+    }
+    .nav-link:hover { color: var(--terracotta); transform: translateY(-2px); }
+    .nav-link:hover::after { width: 100%; left: 0; }
+
+    .icon-btn {
+      background: none; border: 0; font-size: 1.15rem; color: var(--ink);
+      padding: 6px 9px; transition: transform .3s, color .3s;
+    }
+    .icon-btn:hover { color: var(--terracotta); transform: translateY(-3px) rotateY(180deg); }
+    .btn-signin-nav {
+      border: 1px solid var(--line); background: #eee8dc; font-weight: 700;
+      border-radius: 8px; padding: 7px 18px; transition: all .3s;
+    }
+    .btn-signin-nav:hover { background: var(--navy); color: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(26,44,78,.25); }
+
+    /* ---------- Main split ---------- */
+    main { flex: 1; padding-top: 78px; }
+    main .row { min-height: calc(100vh - 78px - 66px); }
+
+    /* LEFT : image panel (cover-cropped from the mockup) */
+    .visual {
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+      perspective: 1400px;
+      background: #b9a68d;
+    }
+    .layer {
+      position: absolute;
+      inset: -30px;
+      transform-style: preserve-3d;
+      transition: transform .2s ease-out;
+    }
+    .cover-box { position: absolute; inset: 0; overflow: hidden; }
+    .cover-box img {
+      position: absolute;
+      max-width: none;
+      animation: kenBurns 20s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to   { transform: scale(1.1) translateY(-10px); }
+    }
+    .visual::after {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to bottom, transparent 55%, rgba(25,18,10,.88) 100%);
+    }
+    .caption {
+      position: absolute; left: 42px; right: 42px; bottom: 36px; z-index: 5; color: #fff;
+      animation: riseIn 1.2s .4s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .caption h2 { font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; }
+    .caption p { margin: 0; opacity: .92; max-width: 400px; }
+
+    .chip {
+      position: absolute; z-index: 4;
+      padding: 10px 18px; border-radius: 50px;
+      font-weight: 700; font-size: .8rem; color: #fff;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.45);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,.25);
+      animation: chipFloat 5s ease-in-out infinite;
+    }
+    .chip i { margin-right: 6px; }
+    .chip.c1 { top: 12%; right: 8%; }
+    .chip.c2 { top: 42%; right: 6%; animation-delay: 1.4s; }
+    @keyframes chipFloat {
+      0%,100% { transform: translateY(0) rotateX(0) rotateY(0); }
+      50%     { transform: translateY(-16px) rotateX(12deg) rotateY(-12deg); }
+    }
+
+    /* RIGHT : flip form */
+    .form-side {
+      display: flex; flex-direction: column;
+      padding: 22px 48px 40px;
+      perspective: 1600px;
+    }
+    .top-link { text-align: right; font-size: .85rem; animation: dropIn 1s .3s both; }
+    .top-link a { color: var(--terracotta); font-weight: 700; text-decoration: none; cursor: pointer; }
+    .top-link a:hover { text-decoration: underline; }
+
+    .form-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+    .tilt {
+      width: 100%; max-width: 440px;
+      transform-style: preserve-3d;
+      transition: transform .2s ease-out;
+      animation: cardIn 1.1s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: rotateX(25deg) rotateY(-20deg) translateY(60px); }
+      to   { opacity: 1; transform: rotateX(0) rotateY(0) translateY(0); }
+    }
+    .flipper { display: grid; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.4,.2,.2,1); }
+    .flipper.flipped { transform: rotateY(180deg); }
+    .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 6px; }
+    .face.back { transform: rotateY(180deg); }
+    .face.shake { animation: shake .5s; }
+
+    .face h1 { font-weight: 800; color: var(--navy); font-size: 2.1rem; }
+    .face .sub { color: #2b3445; }
+
+    .field { opacity: 0; animation: riseIn .8s cubic-bezier(.2,.8,.2,1) forwards; }
+    .d1 { animation-delay: .35s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .65s; }
+    .d4 { animation-delay: .8s; }  .d5 { animation-delay: .95s; } .d6 { animation-delay: 1.1s; }
+
+    label.form-label { font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+    .form-control {
+      border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: .92rem;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .form-control:focus {
+      border-color: var(--navy);
+      box-shadow: 0 12px 25px rgba(26,44,78,.18);
+      transform: translateY(-3px);
+    }
+    .form-control.is-bad { border-color: #d9534f; box-shadow: 0 0 0 3px rgba(217,83,79,.15); }
+
+    .pw-wrap { position: relative; }
+    .pw-wrap .toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); cursor: pointer; transition: transform .3s, color .3s;
+    }
+    .pw-wrap .toggle:hover { color: var(--navy); transform: translateY(-50%) scale(1.2); }
+
+    .forgot { color: var(--terracotta); font-size: .88rem; text-decoration: none; }
+    .forgot:hover { text-decoration: underline; }
+
+    .form-check-input:checked { background-color: var(--navy); border-color: var(--navy); }
+    .form-check-label { font-size: .9rem; }
+
+    /* raised 3D button */
+    .btn-3d {
+      width: 100%; background: var(--navy); color: #fff;
+      font-weight: 700; letter-spacing: 1px; border: 0; border-radius: 8px; padding: 14px;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      box-shadow: 0 7px 0 #0e1a32, 0 16px 24px rgba(26,44,78,.35);
+    }
+    .btn-3d:hover  { transform: translateY(-4px); box-shadow: 0 11px 0 #0e1a32, 0 24px 34px rgba(26,44,78,.4); }
+    .btn-3d:active { transform: translateY(6px);  box-shadow: 0 1px 0 #0e1a32, 0 5px 9px rgba(26,44,78,.3); }
+    .btn-3d::before {
+      content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: skewX(-20deg); animation: sweep 3.5s infinite;
+    }
+    @keyframes sweep { 0% { left: -80%; } 60%,100% { left: 160%; } }
+
+    .divider {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--muted); font-size: .78rem; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    .btn-social {
+      width: 100%; background: #fff; border: 1px solid var(--line);
+      border-radius: 8px; font-weight: 600; padding: 11px;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .btn-social:hover { transform: translateY(-5px) rotateX(12deg); box-shadow: 0 14px 25px rgba(0,0,0,.15); }
+    .bi-google { color: #ea4335; }
+
+    .legal { font-size: .8rem; color: #2b3445; }
+    .legal a { color: var(--terracotta); text-decoration: none; }
+    .link-btn { background: none; border: 0; padding: 0; color: var(--terracotta); font-weight: 700; }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* ---------- Perks strip ---------- */
+    .perks { background: var(--navy); border-top: 8px solid var(--terracotta); color: #fff; padding: 18px 0; }
+    .perk { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 0; font-size: .95rem; }
+    .perk i { color: var(--terracotta); font-size: 1.15rem; display: inline-block; animation: spinY 6s linear infinite; }
+
+    /* ---------- 3D toast ---------- */
+    .toast-3d {
+      position: fixed; top: 96px; right: 24px;
+      background: var(--navy); color: #fff;
+      padding: 16px 22px; border-radius: 14px;
+      box-shadow: 0 25px 45px rgba(0,0,0,.35);
+      transform: perspective(800px) rotateY(60deg) translateX(140%);
+      opacity: 0; transition: all .7s cubic-bezier(.2,.8,.2,1); z-index: 2000;
+    }
+    .toast-3d.show { transform: perspective(800px) rotateY(0) translateX(0); opacity: 1; }
+
+    @media (max-width: 991px) {
+      main .row { min-height: auto; }
+      .visual { min-height: 340px; }
+      .chip { display: none; }
+      .caption { left: 22px; right: 22px; bottom: 22px; }
+      .form-side { padding: 24px 22px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        WEAR <i class="bi bi-globe2"></i> WORLD
+        <small>YOUR GLOBAL STYLE DESTINATION</small>
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#">New In</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Men</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Women</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Collections</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-1">
+          <button class="icon-btn"><i class="bi bi-search"></i></button>
+          <button class="icon-btn"><i class="bi bi-heart"></i></button>
+          <button class="icon-btn"><i class="bi bi-bag"></i></button>
+          <button class="btn-signin-nav ms-2">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <div class="container-fluid p-0">
+      <div class="row g-0">
+
+        <!-- LEFT : IMAGE -->
+        <div class="col-lg-5 visual" id="visual">
+          <div class="layer" id="layer">
+            <!-- Keep the image in the same folder as this HTML file -->
+            <div class="cover-box" data-cover="0,78,432,1024">
+              <img src="Gemini_Generated_Image_b32a18e164753542.png" alt="Wear World community">
+            </div>
+          </div>
+
+          <div class="chip c1"><i class="bi bi-stars"></i>Exclusive Collections</div>
+          <div class="chip c2"><i class="bi bi-gift"></i>Member Rewards</div>
+
+          <div class="caption">
+            <h2>GLOBAL STYLE,<br>FOR EVERY WORLD.</h2>
+            <p>Join the Wear World community for exclusive collections, rewards, and global fashion updates.</p>
+          </div>
+        </div>
+
+        <!-- RIGHT : FLIP FORM -->
+        <div class="col-lg-7 form-side" id="formSide">
+          <div class="top-link" id="topLink">New to Wear World? <a id="topToggle">Create Account</a></div>
+
+          <div class="form-wrap">
+            <div class="tilt" id="tilt">
+              <div class="flipper" id="flipper">
+
+                <!-- FRONT : SIGN IN -->
+                <form class="face front" id="signinForm" novalidate>
+                  <h1>Welcome Back</h1>
+                  <p class="sub mb-4">Sign in to your Wear World account to continue shopping.</p>
+
+                  <div class="field d1 mb-3">
+                    <label class="form-label" for="em">Email Address</label>
+                    <input type="email" id="em" class="form-control" placeholder="Enter your email address" required>
+                  </div>
+
+                  <div class="field d2 mb-3">
+                    <div class="d-flex justify-content-between">
+                      <label class="form-label" for="pw">Password</label>
+                      <a href="#" class="forgot">Forgot Password?</a>
+                    </div>
+                    <div class="pw-wrap">
+                      <input type="password" id="pw" class="form-control pe-5" placeholder="Enter your password" required>
+                      <i class="bi bi-eye toggle" id="togglePw"></i>
+                    </div>
+                  </div>
+
+                  <div class="field d3 form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="remember">
+                    <label class="form-check-label" for="remember">Remember me for 30 days</label>
+                  </div>
+
+                  <div class="field d4 mb-4">
+                    <button type="submit" class="btn-3d">SIGN IN</button>
+                  </div>
+
+                  <div class="field d5 divider mb-3">Or continue with</div>
+
+                  <div class="field d5 row g-3 mb-4">
+                    <div class="col-6"><button type="button" class="btn-social"><i class="bi bi-google me-2"></i>Google</button></div>
+                    <div class="col-6"><button type="button" class="btn-social"><i class="bi bi-apple me-2"></i>Apple</button></div>
+                  </div>
+
+                  <p class="field d6 legal mb-0">
+                    By continuing, you agree to our <a href="#">Terms of Service</a> &amp; <a href="#">Privacy Policy</a>.
+                  </p>
+                </form>
+
+                <!-- BACK : CREATE ACCOUNT -->
+                <form class="face back" id="signupForm" novalidate>
+                  <h1>Join Wear World</h1>
+                  <p class="sub mb-4">Create an account to unlock exclusive drops and member rewards.</p>
+
+                  <div class="mb-3">
+                    <label class="form-label" for="sn">Full Name</label>
+                    <input type="text" id="sn" class="form-control" placeholder="Enter your full name" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" for="se">Email Address</label>
+                    <input type="email" id="se" class="form-control" placeholder="Enter your email address" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" for="sp">Password</label>
+                    <input type="password" id="sp" class="form-control" placeholder="Create a password (min. 8 characters)" minlength="8" required>
+                  </div>
+                  <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="terms" required>
+                    <label class="form-check-label" for="terms">I agree to the Terms of Service and Privacy Policy</label>
+                  </div>
+
+                  <div class="mb-4"><button type="submit" class="btn-3d">CREATE ACCOUNT</button></div>
+
+                  <p class="text-center small mb-0">
+                    Already a member? <button type="button" class="link-btn" id="backToSignin">Sign In</button>
+                  </p>
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PERKS STRIP ================= -->
+  <footer class="perks">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-4 perk"><i class="bi bi-check2"></i>Free Worldwide Shipping Over $100</div>
+        <div class="col-md-4 perk"><i class="bi bi-check2"></i>30-Day Easy Returns</div>
+        <div class="col-md-4 perk"><i class="bi bi-check2"></i>Sustained Global Craft</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-3d" id="toast"><i class="bi bi-check-circle-fill me-2"></i><span id="toastText"></span></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ---------- Cover-crop a region out of the single mockup image ---------- */
+    const IMG_W = 864;                         // width of the uploaded image in px
+    function layoutCover(box) {
+      const [x, y, w, h] = box.dataset.cover.split(',').map(Number);
+      const cw = box.clientWidth, ch = box.clientHeight;
+      const scale = Math.max(cw / w, ch / h);  // fill the panel
+      const img = box.querySelector('img');
+      img.style.width = (IMG_W * scale) + 'px';
+      img.style.left  = (-(x * scale) - (w * scale - cw) / 2) + 'px';  // centre horizontally
+      img.style.top   = (-(y * scale)) + 'px';                         // keep the top (faces)
+    }
+    const coverBox = document.querySelector('[data-cover]');
+    const img = coverBox.querySelector('img');
+    const relayout = () => layoutCover(coverBox);
+    img.complete ? relayout() : img.addEventListener('load', relayout);
+    new ResizeObserver(relayout).observe(coverBox);
+
+    /* ---------- 3D parallax tilt on the image ---------- */
+    const visual = document.getElementById('visual');
+    const layer  = document.getElementById('layer');
+    visual.addEventListener('mousemove', (e) => {
+      const r = visual.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - 0.5;
+      const y = (e.clientY - r.top)  / r.height - 0.5;
+      layer.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+    });
+    visual.addEventListener('mouseleave', () => layer.style.transform = 'rotateY(0) rotateX(0)');
+
+    /* ---------- subtle tilt on the form card ---------- */
+    const formSide = document.getElementById('formSide');
+    const tilt = document.getElementById('tilt');
+    formSide.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 992) return;
+      const r = formSide.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - 0.5;
+      const y = (e.clientY - r.top)  / r.height - 0.5;
+      tilt.style.transform = `rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+    });
+    formSide.addEventListener('mouseleave', () => tilt.style.transform = 'rotateY(0) rotateX(0)');
+
+    /* ---------- 3D flip: Sign In <-> Create Account ---------- */
+    const flipper   = document.getElementById('flipper');
+    const topLink   = document.getElementById('topLink');
+    const topToggle = document.getElementById('topToggle');
+    const signinF   = document.getElementById('signinForm');
+    const signupF   = document.getElementById('signupForm');
+
+    function setMode(signup) {
+      flipper.classList.toggle('flipped', signup);
+      topLink.firstChild.textContent = signup ? 'Already a member? ' : 'New to Wear World? ';
+      topToggle.textContent = signup ? 'Sign In' : 'Create Account';
+      signinF.style.pointerEvents = signup ? 'none' : 'auto';
+      signupF.style.pointerEvents = signup ? 'auto' : 'none';
+    }
+    setMode(false);
+    topToggle.addEventListener('click', () => setMode(!flipper.classList.contains('flipped')));
+    document.getElementById('backToSignin').addEventListener('click', () => setMode(false));
+
+    /* ---------- show / hide password ---------- */
+    const pw = document.getElementById('pw');
+    const togglePw = document.getElementById('togglePw');
+    togglePw.addEventListener('click', () => {
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      togglePw.className = (show ? 'bi bi-eye-slash' : 'bi bi-eye') + ' toggle';
+    });
+
+    /* ---------- toast + validation helpers ---------- */
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+    function validate(form) {
+      let ok = true;
+      form.querySelectorAll('input[required]').forEach(inp => {
+        const bad = inp.type === 'checkbox' ? !inp.checked : !inp.checkValidity();
+        inp.classList.toggle('is-bad', bad);
+        if (bad) ok = false;
+      });
+      if (!ok) {
+        form.classList.remove('shake');
+        void form.offsetWidth;               // restart animation
+        form.classList.add('shake');
+      }
+      return ok;
+    }
+    document.querySelectorAll('.form-control').forEach(i =>
+      i.addEventListener('input', () => i.classList.remove('is-bad')));
+
+    signinF.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validate(signinF)) return;
+      showToast('Signed in. Welcome back!');
+      signinF.reset();
+    });
+    signupF.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validate(signupF)) return;
+      showToast('Account created. Welcome to Wear World!');
+      signupF.reset();
+      setMode(false);
+    });
+  </script>
+</body>
+</html>

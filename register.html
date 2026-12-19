@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign Up | WEAR WORLD</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #faf8f3;
+            --terracotta: #b5532f;
+            --navy: #1b2f55;
+            --ink: #0f172a;
+            --muted: #5b6475;
+            --line: #d9d9d9;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .split {
+            min-height: 100vh;
+        }
+
+        /* =========================================================
+       LEFT PANEL : 3D image
+       ========================================================= */
+        .visual {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1400px;
+            background: #c9a98a;
+        }
+
+        /* Image layer that tilts with the mouse */
+        .visual-tilt {
+            position: absolute;
+            inset: -30px;
+            transform-style: preserve-3d;
+            transition: transform .2s ease-out;
+        }
+
+        .visual-tilt img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            animation: slowZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Dark gradient for readable text at the bottom */
+        .visual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                    rgba(0, 0, 0, .25) 0%,
+                    transparent 25%,
+                    transparent 60%,
+                    rgba(30, 20, 10, .85) 100%);
+            pointer-events: none;
+        }
+
+        /* Brand on image */
+        .brand {
+            position: absolute;
+            top: 32px;
+            left: 36px;
+            z-index: 5;
+            color: #fff;
+            transform: translateZ(60px);
+            animation: dropIn 1s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        .brand h3 {
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .brand h3 i {
+            display: inline-block;
+            animation: globeSpin 8s linear infinite;
+        }
+
+        .brand small {
+            letter-spacing: 2px;
+            font-size: .65rem;
+            opacity: .9;
+        }
+
+        @keyframes globeSpin {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        /* Bottom caption */
+        .caption {
+            position: absolute;
+            left: 36px;
+            right: 36px;
+            bottom: 40px;
+            z-index: 5;
+            color: #fff;
+            animation: riseIn 1.2s .4s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        .caption h2 {
+            font-weight: 800;
+        }
+
+        .caption p {
+            opacity: .9;
+            margin: 0;
+            max-width: 420px;
+        }
+
+        /* Floating 3D glass chips on the image */
+        .chip {
+            position: absolute;
+            z-index: 4;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: .8rem;
+            color: #fff;
+            background: rgba(255, 255, 255, .18);
+            border: 1px solid rgba(255, 255, 255, .45);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, .25);
+            animation: chipFloat 5s ease-in-out infinite;
+        }
+
+        .chip i {
+            margin-right: 6px;
+        }
+
+        .chip.c1 {
+            top: 22%;
+            right: 8%;
+            animation-delay: 0s;
+        }
+
+        .chip.c2 {
+            top: 48%;
+            left: 6%;
+            animation-delay: 1.2s;
+        }
+
+        .chip.c3 {
+            top: 68%;
+            right: 10%;
+            animation-delay: 2.4s;
+        }
+
+        @keyframes chipFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(0) rotateY(0);
+            }
+
+            50% {
+                transform: translateY(-16px) rotateX(12deg) rotateY(-12deg);
+            }
+        }
+
+        /* =========================================================
+       RIGHT PANEL : form
+       ========================================================= */
+        .form-side {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 32px 48px;
+            perspective: 1400px;
+            position: relative;
+        }
+
+        .top-link {
+            text-align: right;
+            font-size: .85rem;
+            animation: dropIn 1s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        .top-link a {
+            color: var(--terracotta);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .top-link a:hover {
+            text-decoration: underline;
+        }
+
+        .form-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 3D tilting form card */
+        .form-card {
+            width: 100%;
+            max-width: 440px;
+            transform-style: preserve-3d;
+            transition: transform .2s ease-out;
+            animation: cardIn 1.1s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: rotateX(25deg) rotateY(-20deg) translateY(60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: rotateX(0) rotateY(0) translateY(0);
+            }
+        }
+
+        .form-card h1 {
+            font-weight: 800;
+            font-size: 1.9rem;
+            transform: translateZ(40px);
+        }
+
+        .form-card .sub {
+            color: var(--muted);
+            transform: translateZ(25px);
+        }
+
+        /* staggered field animation */
+        .field {
+            opacity: 0;
+            animation: riseIn .8s cubic-bezier(.2, .8, .2, 1) forwards;
+        }
+
+        .field:nth-of-type(1) {
+            animation-delay: .35s;
+        }
+
+        .field:nth-of-type(2) {
+            animation-delay: .45s;
+        }
+
+        .field:nth-of-type(3) {
+            animation-delay: .55s;
+        }
+
+        .field:nth-of-type(4) {
+            animation-delay: .65s;
+        }
+
+        .field:nth-of-type(5) {
+            animation-delay: .75s;
+        }
+
+        .field:nth-of-type(6) {
+            animation-delay: .85s;
+        }
+
+        .field:nth-of-type(7) {
+            animation-delay: .95s;
+        }
+
+        .field:nth-of-type(8) {
+            animation-delay: 1.05s;
+        }
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes dropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label.form-label {
+            font-weight: 600;
+            font-size: .88rem;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: .92rem;
+            background: #fff;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--navy);
+            box-shadow: 0 12px 25px rgba(27, 47, 85, .18);
+            transform: translateY(-3px) translateZ(20px);
+        }
+
+        .pw-wrap {
+            position: relative;
+        }
+
+        .pw-wrap .toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            cursor: pointer;
+            transition: transform .3s ease, color .3s ease;
+        }
+
+        .pw-wrap .toggle:hover {
+            color: var(--navy);
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        /* strength bar */
+        .strength {
+            height: 5px;
+            border-radius: 5px;
+            background: #e8e4da;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .strength span {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: #d9534f;
+            transition: width .4s ease, background .4s ease;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .form-check-label {
+            font-size: .85rem;
+        }
+
+        .form-check-label a {
+            color: var(--terracotta);
+            text-decoration: none;
+        }
+
+        /* Create account button */
+        .btn-create {
+            background: var(--navy);
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 0;
+            border-radius: 50px;
+            padding: 14px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform .3s ease, box-shadow .3s ease;
+            box-shadow: 0 8px 0 #101d38, 0 18px 25px rgba(27, 47, 85, .35);
+        }
+
+        .btn-create:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 #101d38, 0 26px 35px rgba(27, 47, 85, .4);
+        }
+
+        .btn-create:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #101d38, 0 6px 10px rgba(27, 47, 85, .3);
+        }
+
+        .btn-create::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .35), transparent);
+            transform: skewX(-20deg);
+            animation: sweep 3.5s infinite;
+        }
+
+        @keyframes sweep {
+            0% {
+                left: -80%;
+            }
+
+            60%,
+            100% {
+                left: 160%;
+            }
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--muted);
+            font-size: .8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .btn-social {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 11px;
+            width: 100%;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .btn-social:hover {
+            transform: translateY(-5px) rotateX(12deg);
+            box-shadow: 0 14px 25px rgba(0, 0, 0, .15);
+        }
+
+        .btn-social .bi-google {
+            background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .secure {
+            text-align: center;
+            font-size: .75rem;
+            color: var(--muted);
+        }
+
+        /* Success toast */
+        .toast-3d {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: var(--navy);
+            color: #fff;
+            padding: 16px 22px;
+            border-radius: 14px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, .35);
+            transform: perspective(800px) rotateY(60deg) translateX(140%);
+            opacity: 0;
+            transition: all .7s cubic-bezier(.2, .8, .2, 1);
+            z-index: 2000;
+        }
+
+        .toast-3d.show {
+            transform: perspective(800px) rotateY(0) translateX(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .visual {
+                min-height: 320px;
+                height: 320px;
+            }
+
+            .chip {
+                display: none;
+            }
+
+            .caption {
+                bottom: 20px;
+            }
+
+            .caption h2 {
+                font-size: 1.4rem;
+            }
+
+            .form-side {
+                padding: 28px 22px;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0 split">
+
+            <!-- ================= LEFT : IMAGE ================= -->
+            <div class="col-lg-5 visual" id="visual">
+                <div class="visual-tilt" id="visualTilt">
+                    <!-- Keep the image in the same folder as this HTML file -->
+                    <img src="Gemini_Generated_Image_64f7f389ef0dbc9b.png" alt="Wear World community">
+                </div>
+
+                <div class="brand">
+                    <h3>WEAR <i class="bi bi-globe2"></i> WORLD</h3>
+                    <small>YOUR GLOBAL STYLE DESTINATION</small>
+                </div>
+
+                <div class="chip c1"><i class="bi bi-stars"></i>New Drops</div>
+                <div class="chip c2"><i class="bi bi-truck"></i>Worldwide Shipping</div>
+                <div class="chip c3"><i class="bi bi-gift"></i>Member Rewards</div>
+
+                <div class="caption">
+                    <h2>Join Wear World Today.</h2>
+                    <p>Unlock global styles, exclusive drops &amp; member rewards.</p>
+                </div>
+            </div>
+
+            <!-- ================= RIGHT : FORM ================= -->
+            <div class="col-lg-7 form-side" id="formSide">
+                <div class="top-link">
+                    Already a member? <a href="#">Sign In</a>
+                </div>
+
+                <div class="form-wrap">
+                    <form class="form-card" id="signupForm" novalidate>
+                        <h1>Create Your Account</h1>
+                        <p class="sub mb-4">Join Wear World to start exploring curated global fashion.</p>
+
+                        <div class="row g-3 field mb-3">
+                            <div class="col-6">
+                                <label class="form-label" for="fn">First Name</label>
+                                <input type="text" id="fn" class="form-control" placeholder="First name" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" for="ln">Last Name</label>
+                                <input type="text" id="ln" class="form-control" placeholder="Last name" required>
+                            </div>
+                        </div>
+
+                        <div class="field mb-3">
+                            <label class="form-label" for="em">Email Address</label>
+                            <input type="email" id="em" class="form-control" placeholder="Enter your email address"
+                                required>
+                        </div>
+
+                        <div class="field mb-3">
+                            <label class="form-label" for="pw">Password</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="pw" class="form-control pe-5"
+                                    placeholder="Create a password (min. 8 characters)" minlength="8" required>
+                                <i class="bi bi-eye-slash toggle" id="togglePw"></i>
+                            </div>
+                            <div class="strength"><span id="strengthBar"></span></div>
+                        </div>
+
+                        <div class="field mb-3">
+                            <label class="form-label" for="cpw">Confirm Password</label>
+                            <input type="password" id="cpw" class="form-control" placeholder="Confirm your password"
+                                required>
+                            <div class="small text-danger mt-1 d-none" id="matchMsg">Passwords do not match.</div>
+                        </div>
+
+                        <div class="field form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="field form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="news">
+                            <label class="form-check-label" for="news">
+                                Subscribe to newsletter for exclusive offers &amp; global drops
+                            </label>
+                        </div>
+
+                        <div class="field mb-4">
+                            <button type="submit" class="btn-create">CREATE ACCOUNT</button>
+                        </div>
+
+                        <div class="field divider mb-3">Or register with</div>
+
+                        <div class="field row g-3">
+                            <div class="col-6">
+                                <button type="button" class="btn-social"><i
+                                        class="bi bi-google me-2"></i>Google</button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="btn-social"><i class="bi bi-apple me-2"></i>Apple</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="secure">Secure 256-bit SSL encryption. WEAR WORLD &copy; 2026</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Success toast -->
+    <div class="toast-3d" id="toast">
+        <i class="bi bi-check-circle-fill me-2"></i>Account created. Welcome to Wear World!
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 3D mouse-tilt on the left image
+        const visual = document.getElementById('visual');
+        const vTilt = document.getElementById('visualTilt');
+
+        visual.addEventListener('mousemove', (e) => {
+            const r = visual.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            vTilt.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(0)`;
+        });
+        visual.addEventListener('mouseleave', () => {
+            vTilt.style.transform = 'rotateY(0) rotateX(0)';
+        });
+
+        // Subtle 3D tilt on the form card
+        const formSide = document.getElementById('formSide');
+        const formCard = document.getElementById('signupForm');
+
+        formSide.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 992) return;
+            const r = formSide.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            formCard.style.transform = `rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+        });
+        formSide.addEventListener('mouseleave', () => {
+            formCard.style.transform = 'rotateY(0) rotateX(0)';
+        });
+
+        // Show / hide password
+        const pw = document.getElementById('pw');
+        const togglePw = document.getElementById('togglePw');
+        togglePw.addEventListener('click', () => {
+            const show = pw.type === 'password';
+            pw.type = show ? 'text' : 'password';
+            togglePw.className = show ? 'bi bi-eye toggle' : 'bi bi-eye-slash toggle';
+        });
+
+        // Password strength meter
+        const bar = document.getElementById('strengthBar');
+        pw.addEventListener('input', () => {
+            const v = pw.value;
+            let score = 0;
+            if (v.length >= 8) score++;
+            if (/[A-Z]/.test(v)) score++;
+            if (/[0-9]/.test(v)) score++;
+            if (/[^A-Za-z0-9]/.test(v)) score++;
+            const colors = ['#d9534f', '#e67e22', '#f1c40f', '#2ecc71'];
+            bar.style.width = (score * 25) + '%';
+            bar.style.background = colors[Math.max(score - 1, 0)];
+        });
+
+        // Confirm password check + submit
+        const cpw = document.getElementById('cpw');
+        const matchMsg = document.getElementById('matchMsg');
+        const form = document.getElementById('signupForm');
+        const toast = document.getElementById('toast');
+
+        cpw.addEventListener('input', () => {
+            matchMsg.classList.toggle('d-none', cpw.value === pw.value || cpw.value === '');
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!form.checkValidity() || pw.value !== cpw.value) {
+                form.classList.add('was-validated');
+                matchMsg.classList.toggle('d-none', pw.value === cpw.value);
+                return;
+            }
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+            form.reset();
+            bar.style.width = '0';
+        });
+    </script>
+</body>
+
+</html>

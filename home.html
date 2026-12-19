@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WEAR WORLD | Global Style, For Every World</title>
+
+    <!-- Bootstrap 5 CSS + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #f9f7f2;
+            --terracotta: #c25f40;
+            --navy: #1a2c4e;
+            --ink: #111827;
+            --line: #e3ddd0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        @keyframes dropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spinY {
+            from {
+                transform: rotateY(0);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        /* ---------- image crop helper (crops regions out of ONE mockup image) ---------- */
+        .crop {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crop img {
+            position: absolute;
+            max-width: none;
+            display: block;
+        }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            background: rgba(249, 247, 242, .93);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            padding: 14px 0;
+            animation: dropIn .9s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        .navbar-brand {
+            color: var(--navy);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+        }
+
+        .navbar-brand i {
+            display: inline-block;
+            animation: spinY 8s linear infinite;
+        }
+
+        .navbar-brand small {
+            display: block;
+            font-size: .55rem;
+            font-weight: 500;
+            letter-spacing: 1.4px;
+            color: #5b6475;
+        }
+
+        .nav-link {
+            color: var(--ink);
+            font-weight: 500;
+            margin: 0 6px;
+            position: relative;
+            transition: color .3s, transform .3s;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 2px;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: all .3s;
+        }
+
+        .nav-link:hover {
+            color: var(--terracotta);
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .icon-btn {
+            background: none;
+            border: 0;
+            font-size: 1.15rem;
+            color: var(--ink);
+            position: relative;
+            padding: 6px 9px;
+            transition: transform .3s, color .3s;
+        }
+
+        .icon-btn:hover {
+            color: var(--terracotta);
+            transform: translateY(-3px) rotateY(180deg);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: var(--terracotta);
+            color: #fff;
+            font-size: .62rem;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-count.bump {
+            animation: bump .5s ease;
+        }
+
+        @keyframes bump {
+            40% {
+                transform: scale(1.8) rotate(15deg);
+            }
+        }
+
+        .btn-signin {
+            border: 1px solid var(--line);
+            background: #fff;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 7px 18px;
+            transition: all .3s;
+        }
+
+        .btn-signin:hover {
+            background: var(--navy);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(26, 44, 78, .25);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            padding: 120px 0 60px;
+            background: linear-gradient(100deg, #efeae0 0%, var(--cream) 55%);
+            overflow: hidden;
+        }
+
+        .eyebrow {
+            color: var(--terracotta);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            font-size: .85rem;
+            text-transform: uppercase;
+            animation: dropIn 1s .2s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5vw, 3.6rem);
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.05;
+            animation: riseIn 1s .35s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        .hero p.lead {
+            animation: riseIn 1s .5s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        .hero .btns {
+            animation: riseIn 1s .65s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: .5px;
+            border: 0;
+            border-radius: 8px;
+            padding: 13px 26px;
+            box-shadow: 0 6px 0 #0e1a32, 0 14px 22px rgba(26, 44, 78, .3);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .btn-navy:hover {
+            color: #fff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 #0e1a32, 0 22px 30px rgba(26, 44, 78, .35);
+        }
+
+        .btn-navy:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #0e1a32, 0 4px 8px rgba(26, 44, 78, .3);
+        }
+
+        .btn-outline-navy {
+            border: 1.5px solid var(--navy);
+            color: var(--navy);
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 13px 26px;
+            background: transparent;
+            transition: all .25s;
+        }
+
+        .btn-outline-navy:hover {
+            background: var(--navy);
+            color: #fff;
+            transform: translateY(-4px);
+            box-shadow: 0 14px 24px rgba(26, 44, 78, .25);
+        }
+
+        .hero-scene {
+            perspective: 1300px;
+            position: relative;
+        }
+
+        .hero-photo {
+            transform-style: preserve-3d;
+            transition: transform .2s ease-out;
+            animation: floaty 6s ease-in-out infinite;
+            border-radius: 14px;
+            box-shadow: 0 40px 70px rgba(26, 44, 78, .28), 0 10px 20px rgba(0, 0, 0, .15);
+        }
+
+        .hero-photo .crop {
+            border-radius: 14px;
+        }
+
+        .hero-photo .crop img {
+            animation: slowZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.06);
+            }
+        }
+
+        .hero-photo .shine {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            pointer-events: none;
+            background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .3) 45%, transparent 60%);
+            background-size: 250% 250%;
+            background-position: 100% 0;
+            transition: background-position .3s;
+        }
+
+        .float-badge {
+            position: absolute;
+            z-index: 3;
+            background: #fff;
+            border-radius: 50px;
+            padding: 9px 16px;
+            font-weight: 700;
+            font-size: .78rem;
+            box-shadow: 0 18px 30px rgba(0, 0, 0, .2);
+            transform: translateZ(80px);
+            animation: floaty 5s ease-in-out infinite;
+        }
+
+        .float-badge i {
+            color: var(--terracotta);
+            margin-right: 6px;
+        }
+
+        .fb1 {
+            top: 8%;
+            left: -4%;
+        }
+
+        .fb2 {
+            bottom: 10%;
+            right: -3%;
+            animation-delay: 1.5s;
+        }
+
+        /* ---------- Section titles ---------- */
+        .section-title {
+            font-weight: 800;
+            color: var(--navy);
+            text-transform: uppercase;
+            font-size: 1.15rem;
+            letter-spacing: .5px;
+            margin-bottom: 22px;
+        }
+
+        /* ---------- Category cards ---------- */
+        .tilt-wrap {
+            perspective: 900px;
+        }
+
+        .tilt-3d {
+            transform-style: preserve-3d;
+            transition: transform .2s ease-out, box-shadow .3s;
+        }
+
+        .cat {
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, .14);
+            position: relative;
+        }
+
+        .cat .crop img {
+            transition: transform .7s ease;
+        }
+
+        .cat:hover .crop img {
+            transform: scale(1.15);
+        }
+
+        .cat .label {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 40px 14px 12px;
+            background: linear-gradient(to top, rgba(0, 0, 0, .65), transparent);
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: .5px;
+            font-size: .85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transform: translateZ(40px);
+        }
+
+        .cat .label i {
+            transition: transform .3s;
+        }
+
+        .cat:hover .label i {
+            transform: translateX(6px);
+        }
+
+        /* ---------- Sale banner ---------- */
+        .sale {
+            background: var(--terracotta);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            padding: 30px 0;
+            perspective: 900px;
+        }
+
+        .sale::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .22), transparent);
+            transform: skewX(-20deg);
+            animation: sweep 5s infinite;
+        }
+
+        @keyframes sweep {
+            0% {
+                left: -60%;
+            }
+
+            55%,
+            100% {
+                left: 150%;
+            }
+        }
+
+        .sale h2 {
+            font-weight: 800;
+            font-size: clamp(1.4rem, 3.2vw, 2rem);
+            margin: 0;
+        }
+
+        .sale .deco {
+            font-size: 3.2rem;
+            display: inline-block;
+            margin: 0 10px;
+            opacity: .9;
+            animation: floaty 4s ease-in-out infinite;
+        }
+
+        .sale .deco:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .sale .deco:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        .btn-sale {
+            border: 1.5px solid #fff;
+            color: #fff;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 12px 26px;
+            background: transparent;
+            transition: all .3s;
+        }
+
+        .btn-sale:hover {
+            background: #fff;
+            color: var(--terracotta);
+            transform: translateY(-4px) rotateX(15deg);
+            box-shadow: 0 14px 25px rgba(0, 0, 0, .25);
+        }
+
+        /* ---------- Trending cards ---------- */
+        .prod {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, .07);
+        }
+
+        .prod:hover {
+            box-shadow: -16px 26px 45px rgba(26, 44, 78, .22);
+        }
+
+        .prod .pair {
+            display: flex;
+            gap: 4px;
+        }
+
+        .prod .pair .crop {
+            flex: 1;
+        }
+
+        .prod .pair .crop img {
+            transition: transform .6s ease;
+        }
+
+        .prod:hover .pair .crop img {
+            transform: scale(1.12);
+        }
+
+        .prod .info {
+            padding: 12px 14px 14px;
+            transform: translateZ(25px);
+        }
+
+        .prod .name {
+            font-weight: 600;
+        }
+
+        .prod .price {
+            font-weight: 700;
+        }
+
+        .dots {
+            display: flex;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px var(--line);
+            cursor: pointer;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .dot:hover {
+            transform: scale(1.35) translateZ(10px);
+        }
+
+        .dot.active {
+            box-shadow: 0 0 0 2px var(--navy);
+        }
+
+        .add-btn {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: var(--navy);
+            color: #fff;
+            border: 0;
+            border-radius: 50px;
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            opacity: 0;
+            transform: translateY(15px) translateZ(40px) rotateX(-40deg);
+            transition: all .35s;
+        }
+
+        .prod:hover .add-btn {
+            opacity: 1;
+            transform: translateY(0) translateZ(40px) rotateX(0);
+        }
+
+        .add-btn:hover {
+            background: var(--terracotta);
+        }
+
+        .heart {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 3;
+            background: #fff;
+            border: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .2);
+            transform: translateZ(40px);
+            transition: transform .3s;
+        }
+
+        .heart:hover {
+            transform: translateZ(40px) scale(1.2) rotateY(180deg);
+        }
+
+        .heart.on {
+            color: var(--terracotta);
+        }
+
+        /* ---------- Perks strip ---------- */
+        .perks {
+            background: var(--navy);
+            border-top: 8px solid var(--terracotta);
+            color: #fff;
+            padding: 22px 0;
+            margin-top: 70px;
+        }
+
+        .perk {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 6px 0;
+        }
+
+        .perk i {
+            color: var(--terracotta);
+            font-size: 1.2rem;
+            display: inline-block;
+            animation: spinY 6s linear infinite;
+        }
+
+        /* ---------- Scroll reveal ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px) rotateX(18deg);
+            transition: all .9s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0) rotateX(0);
+        }
+
+        @media (max-width: 991px) {
+            .hero {
+                padding-top: 100px;
+            }
+
+            .fb1,
+            .fb2 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                WEAR <i class="bi bi-globe2"></i> WORLD
+                <small>YOUR GLOBAL STYLE DESTINATION</small>
+            </a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">New In</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#categories">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#categories">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#trending">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-1">
+                    <button class="icon-btn"><i class="bi bi-search"></i></button>
+                    <button class="icon-btn"><i class="bi bi-heart"></i></button>
+                    <button class="icon-btn"><i class="bi bi-bag"></i><span class="cart-count"
+                            id="cartCount">0</span></button>
+                    <button class="btn-signin ms-2">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <div class="eyebrow mb-3">New Collection &bull; 2026</div>
+                    <h1>GLOBAL STYLE,<br>FOR EVERY WORLD.</h1>
+                    <p class="lead my-4">Explore premium essentials, modern streetwear, and timeless outerwear crafted
+                        for everywhere.</p>
+                    <div class="btns d-flex flex-wrap gap-3">
+                        <a href="#trending" class="btn btn-navy">SHOP NEW ARRIVALS</a>
+                        <a href="#categories" class="btn btn-outline-navy">EXPLORE COLLECTIONS</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 hero-scene" id="heroScene">
+                    <div class="hero-photo" id="heroPhoto">
+                        <!-- Keep the image in the same folder as this HTML file -->
+                        <div class="crop" data-crop="380,78,484,389">
+                            <img src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt="Wear World new collection">
+                        </div>
+                        <div class="shine" id="heroShine"></div>
+                        <span class="float-badge fb1"><i class="bi bi-stars"></i>New Collection</span>
+                        <span class="float-badge fb2"><i class="bi bi-truck"></i>Worldwide Shipping</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= SHOP BY CATEGORY ================= -->
+    <section class="py-5" id="categories">
+        <div class="container">
+            <h2 class="section-title reveal">Shop by Category</h2>
+            <div class="row g-4">
+
+                <div class="col-6 col-lg-3 tilt-wrap reveal">
+                    <div class="cat tilt-3d" data-tilt>
+                        <div class="crop" data-crop="42,537,182,174"><img
+                                src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt="Men's wear"></div>
+                        <div class="label"><span>MEN'S WEAR</span><i class="bi bi-arrow-right"></i></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3 tilt-wrap reveal">
+                    <div class="cat tilt-3d" data-tilt>
+                        <div class="crop" data-crop="242,537,182,174"><img
+                                src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt="Women's wear"></div>
+                        <div class="label"><span>WOMEN'S WEAR</span><i class="bi bi-arrow-right"></i></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3 tilt-wrap reveal">
+                    <div class="cat tilt-3d" data-tilt>
+                        <div class="crop" data-crop="441,537,182,174"><img
+                                src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt="Streetwear"></div>
+                        <div class="label"><span>STREETWEAR</span><i class="bi bi-arrow-right"></i></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3 tilt-wrap reveal">
+                    <div class="cat tilt-3d" data-tilt>
+                        <div class="crop" data-crop="640,537,182,174"><img
+                                src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt="Outerwear"></div>
+                        <div class="label"><span>OUTERWEAR</span><i class="bi bi-arrow-right"></i></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SALE BANNER ================= -->
+    <section class="sale my-4">
+        <div class="container">
+            <div class="row align-items-center g-3 text-center text-lg-start">
+                <div class="col-lg-6">
+                    <h2>UP TO 50% OFF | SEASONAL SPECIAL</h2>
+                    <div>Global trends, worldwide shipping. Limited time only.</div>
+                </div>
+                <div class="col-lg-3 text-center">
+                    <i class="bi bi-bag-heart deco"></i>
+                    <i class="bi bi-stars deco"></i>
+                    <i class="bi bi-tags deco"></i>
+                </div>
+                <div class="col-lg-3 text-center text-lg-end">
+                    <a href="#trending" class="btn btn-sale">SHOP SALE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRENDING NOW ================= -->
+    <section class="py-5" id="trending">
+        <div class="container">
+            <h2 class="section-title reveal">Trending Now</h2>
+            <div class="row g-4">
+
+                <!-- Product 1 -->
+                <div class="col-md-4 tilt-wrap reveal">
+                    <div class="prod tilt-3d" data-tilt>
+                        <button class="heart"><i class="bi bi-heart"></i></button>
+                        <div class="pair">
+                            <div class="crop" data-crop="43,904,121,111"><img
+                                    src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt=""></div>
+                            <div class="crop" data-crop="168,904,121,111"><img
+                                    src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt="Oversized Utility Jacket">
+                            </div>
+                        </div>
+                        <div class="info">
+                            <div class="d-flex justify-content-between"><span class="name">Oversized Utility
+                                    Jacket</span><span class="price">$89.00</span></div>
+                            <div class="dots">
+                                <span class="dot active" style="background:#7a6a4a"></span>
+                                <span class="dot" style="background:#6b4a3a"></span>
+                                <span class="dot" style="background:#4a4f4a"></span>
+                            </div>
+                        </div>
+                        <button class="add-btn">ADD TO BAG</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-md-4 tilt-wrap reveal">
+                    <div class="prod tilt-3d" data-tilt>
+                        <button class="heart"><i class="bi bi-heart"></i></button>
+                        <div class="pair">
+                            <div class="crop" data-crop="309,904,121,111"><img
+                                    src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt=""></div>
+                            <div class="crop" data-crop="434,904,121,111"><img
+                                    src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt="Ribbed Wool Knit Sweater">
+                            </div>
+                        </div>
+                        <div class="info">
+                            <div class="d-flex justify-content-between"><span class="name">Ribbed Wool Knit
+                                    Sweater</span><span class="price">$65.00</span></div>
+                            <div class="dots">
+                                <span class="dot active" style="background:#d8c9b3"></span>
+                                <span class="dot" style="background:#5a4636"></span>
+                                <span class="dot" style="background:#b79b7c"></span>
+                            </div>
+                        </div>
+                        <button class="add-btn">ADD TO BAG</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-md-4 tilt-wrap reveal">
+                    <div class="prod tilt-3d" data-tilt>
+                        <button class="heart"><i class="bi bi-heart"></i></button>
+                        <div class="pair">
+                            <div class="crop" data-crop="575,904,121,111"><img
+                                    src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt=""></div>
+                            <div class="crop" data-crop="700,904,121,111"><img
+                                    src="Gemini_Generated_Image_398a45d12a5ec41e.png" alt="Relaxed Fit Denim Jacket">
+                            </div>
+                        </div>
+                        <div class="info">
+                            <div class="d-flex justify-content-between"><span class="name">Relaxed Fit Denim
+                                    Jacket</span><span class="price">$78.00</span></div>
+                            <div class="dots">
+                                <span class="dot active" style="background:#5b7fa6"></span>
+                                <span class="dot" style="background:#4a3a2f"></span>
+                                <span class="dot" style="background:#3c5a73"></span>
+                            </div>
+                        </div>
+                        <button class="add-btn">ADD TO BAG</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PERKS STRIP ================= -->
+    <footer class="perks">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 perk"><i class="bi bi-check2"></i>Free Worldwide Shipping Over $100</div>
+                <div class="col-md-4 perk"><i class="bi bi-check2"></i>30-Day Easy Returns</div>
+                <div class="col-md-4 perk"><i class="bi bi-check2"></i>Sustained Global Craft</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ---------- Crop regions out of the single mockup image ---------- */
+        const IMG_W = 864;   // width of the uploaded image in px
+        document.querySelectorAll('[data-crop]').forEach(box => {
+            const [x, y, w, h] = box.dataset.crop.split(',').map(Number);
+            box.style.aspectRatio = `${w} / ${h}`;
+            const img = box.querySelector('img');
+            img.style.width = (IMG_W / w * 100) + '%';
+            img.style.left = (-x / w * 100) + '%';
+            img.style.top = (-y / h * 100) + '%';
+        });
+
+        /* ---------- Hero 3D mouse tilt + moving shine ---------- */
+        const scene = document.getElementById('heroScene');
+        const photo = document.getElementById('heroPhoto');
+        const shine = document.getElementById('heroShine');
+        scene.addEventListener('mousemove', (e) => {
+            const r = scene.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            photo.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+            shine.style.backgroundPosition = `${100 - (x + 0.5) * 100}% ${(y + 0.5) * 100}%`;
+        });
+        scene.addEventListener('mouseleave', () => {
+            photo.style.transform = 'rotateY(0) rotateX(0)';
+            shine.style.backgroundPosition = '100% 0';
+        });
+
+        /* ---------- 3D tilt on category + product cards ---------- */
+        document.querySelectorAll('[data-tilt]').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(12px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateY(0) rotateX(0) translateZ(0)';
+            });
+        });
+
+        /* ---------- Colour dots ---------- */
+        document.querySelectorAll('.dots').forEach(group => {
+            group.querySelectorAll('.dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    group.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+                    dot.classList.add('active');
+                });
+            });
+        });
+
+        /* ---------- Wishlist hearts ---------- */
+        document.querySelectorAll('.heart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('on');
+                btn.querySelector('i').className = btn.classList.contains('on') ? 'bi bi-heart-fill' : 'bi bi-heart';
+            });
+        });
+
+        /* ---------- Add to bag ---------- */
+        const count = document.getElementById('cartCount');
+        let items = 0;
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                items++;
+                count.textContent = items;
+                count.classList.remove('bump');
+                void count.offsetWidth;          // restart animation
+                count.classList.add('bump');
+                btn.textContent = 'ADDED';
+                setTimeout(() => btn.textContent = 'ADD TO BAG', 1200);
+            });
+        });
+
+        /* ---------- Scroll reveal ---------- */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('show'), i * 120);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
