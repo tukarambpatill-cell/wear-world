@@ -1,686 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wear World | Haute Couture</title>
-<meta name="description" content="Wear World Haute Couture - The Art of Global Couture. Autumn / Winter 2026 Collection.">
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-  :root{
-    --cream:#faf8f3;
-    --cream-2:#f3eee3;
-    --brown:#2a1f19;
-    --brown-2:#3a2b22;
-    --gold:#b8893e;
-    --gold-light:#d9b878;
-    --line:#e6d9bd;
-    --text:#3b3027;
-  }
-  html{scroll-behavior:smooth}
-  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
-  h1,h2,h3,h4,h5,.serif{font-family:'Cormorant Garamond',serif;font-weight:500}
-  a{text-decoration:none}
-  .view{display:none}
-  .view.active{display:block;animation:fadeIn .7s ease}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
-  /* =========================================================
-     GLOBAL 3D / ANIMATION ADD-ONS
-  ========================================================= */
-
-  /* Preloader */
-  #preloader{position:fixed;inset:0;background:var(--brown);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s ease}
-  #preloader.hide{opacity:0;visibility:hidden}
-  .pre-coin{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:coinSpin 2.4s linear infinite}
-  .pre-coin .cf{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:3.6rem;color:var(--gold);backface-visibility:hidden;background:radial-gradient(circle,#3a2b22,#2a1f19)}
-  .pre-coin .cf::before{content:"";position:absolute;inset:7px;border:1px dashed var(--gold-light);border-radius:50%}
-  .pre-coin .cb{transform:rotateY(180deg)}
-  .pre-text{margin-top:1.6rem;font-family:'Cormorant Garamond',serif;letter-spacing:.4em;color:var(--gold-light);font-size:1rem;text-transform:uppercase;animation:pulse 1.6s ease-in-out infinite}
-  @keyframes pulse{50%{opacity:.35}}
-  @keyframes coinSpin{to{transform:rotateY(360deg)}}
-
-  /* Scroll progress */
-  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));z-index:9998;box-shadow:0 0 10px var(--gold)}
-
-  /* Cursor glow */
-  .cursor-glow{position:fixed;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(217,184,120,.22),transparent 65%);transform:translate(-50%,-50%);mix-blend-mode:multiply;opacity:0;transition:opacity .4s}
-  @media(hover:none){.cursor-glow{display:none}}
-
-  /* Tilt base + glare */
-  .tilt3d{transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .5s;will-change:transform;position:relative}
-  .tilt3d.leaving{transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-  .glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;z-index:5;mix-blend-mode:overlay}
-  .tilt3d:hover .glare{opacity:1}
-
-  /* Shimmer */
-  .shimmer{position:relative;overflow:hidden}
-  .shimmer::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
-  @keyframes shine{0%{left:-120%}55%,100%{left:170%}}
-
-  .gold-text{background:linear-gradient(90deg,#b8893e,#f0d795,#b8893e,#f0d795);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldflow 6s linear infinite}
-  @keyframes goldflow{to{background-position:300% 0}}
-
-  /* Magnetic */
-  .magnetic{transition:transform .25s ease-out}
-
-  /* Reveal variants (3D) */
-  .reveal{opacity:0;transform:perspective(900px) translateY(60px) rotateX(18deg);transform-origin:50% 100%;transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
-  .reveal.from-left{transform:perspective(900px) translateX(-80px) rotateY(25deg);transform-origin:0 50%}
-  .reveal.from-right{transform:perspective(900px) translateX(80px) rotateY(-25deg);transform-origin:100% 50%}
-  .reveal.show{opacity:1;transform:none}
-
-  /* ---------- Logo ---------- */
-  .logo{display:flex;align-items:center;gap:.7rem;color:var(--brown)}
-  .logo-mark{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;transition:transform .8s}
-  .logo-mark::before{content:"";position:absolute;inset:4px;border:1px solid var(--gold-light);border-radius:50%}
-  .logo-mark span{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);line-height:1}
-  .logo:hover .logo-mark{transform:perspective(300px) rotateY(360deg)}
-  .logo-text b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.35rem;letter-spacing:.06em;line-height:1}
-  .logo-text small{font-size:.58rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
-
-  /* ---------- Navbar ---------- */
-  .site-nav{background:rgba(250,248,243,.94);backdrop-filter:blur(8px);border-top:3px solid var(--gold);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;padding:.7rem 0;transition:box-shadow .3s,padding .3s;animation:navDrop 1s .6s both cubic-bezier(.2,.8,.2,1)}
-  @keyframes navDrop{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
-  .site-nav.shadow-on{box-shadow:0 8px 25px rgba(42,31,25,.12);padding:.4rem 0}
-  .site-nav .nav-link{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);padding:.5rem 1rem;position:relative;transition:transform .3s,color .3s}
-  .site-nav .nav-link:hover{transform:translateY(-2px) translateZ(0);color:var(--gold)}
-  .site-nav .nav-link::after{content:"";position:absolute;left:50%;bottom:2px;width:0;height:1px;background:var(--gold);transition:.35s;transform:translateX(-50%)}
-  .site-nav .nav-link:hover::after{width:60%}
-  .nav-icons i{font-size:1rem;color:var(--brown);margin:0 .55rem;cursor:pointer;transition:.3s;display:inline-block}
-  .nav-icons i:hover{color:var(--gold);transform:translateY(-3px) rotateY(180deg)}
-  .btn-signin{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--brown);border:none;background:none;border-left:1px solid var(--line);padding:.3rem 0 .3rem 1.1rem;margin-left:.6rem}
-  .btn-signin:hover{color:var(--gold)}
-
-  /* ---------- Hero ---------- */
-  .hero-wrap{perspective:1200px;overflow:hidden}
-  .hero{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#6b5a48;transform-style:preserve-3d}
-  .hero-bg{position:absolute;inset:-5%;background:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=75') center 20%/cover no-repeat;animation:kenburns 18s ease-in-out infinite alternate;will-change:transform}
-  @keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1.2) translateX(-1.5%)}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,12,.25),rgba(30,20,12,.6));pointer-events:none}
-  #heroParticles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-  .hero-content{position:relative;z-index:3;padding:2rem;transform-style:preserve-3d;transition:transform .2s ease-out}
-  .hero h1{font-size:clamp(2.2rem,5.5vw,4rem);letter-spacing:.05em;text-transform:uppercase;text-shadow:0 4px 25px rgba(0,0,0,.5);transform:translateZ(60px);perspective:700px}
-  .hero h1 .ch{display:inline-block;opacity:0;transform:rotateX(-90deg) translateY(30px);transform-origin:50% 100%;animation:charIn .9s forwards cubic-bezier(.2,.8,.2,1)}
-  .hero h1 .sp{display:inline-block;width:.3em}
-  @keyframes charIn{to{opacity:1;transform:none}}
-  .hero h2{font-style:italic;color:var(--gold-light);font-size:1.5rem;margin:.6rem 0 1.8rem;transform:translateZ(40px);opacity:0;animation:riseIn 1s 1.9s forwards}
-  .hero .btn-wrap{transform:translateZ(50px);opacity:0;animation:riseIn 1s 2.2s forwards}
-  @keyframes riseIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-  .hero .hero-frame{position:absolute;inset:26px;border:1px solid rgba(217,184,120,.5);z-index:2;pointer-events:none;animation:frameIn 2s .5s both}
-  @keyframes frameIn{from{clip-path:inset(0 100% 100% 0);opacity:0}to{clip-path:inset(0 0 0 0);opacity:1}}
-  .scroll-ind{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;width:24px;height:40px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
-  .scroll-ind::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;background:var(--gold-light);border-radius:2px;animation:wheel 1.6s infinite}
-  @keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
-  .btn-gold{display:inline-block;background:var(--cream-2);color:var(--brown);border:1px solid var(--gold);padding:.75rem 2rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;outline:1px solid var(--gold-light);outline-offset:3px;transition:.4s}
-  .btn-gold:hover{background:var(--gold);color:#fff;outline-offset:6px}
-
-  /* ---------- Floating 3D gold shapes ---------- */
-  .float-shape{position:absolute;border:1.5px solid rgba(184,137,62,.45);animation:rot3d 16s linear infinite;pointer-events:none;transform-style:preserve-3d}
-  @keyframes rot3d{to{transform:rotateX(360deg) rotateY(360deg)}}
-
-  /* ---------- Collection cards ---------- */
-  .collections{padding:80px 0;position:relative;perspective:1400px;overflow:hidden}
-  .sec-head{text-align:center;margin-bottom:3rem}
-  .sec-head small{letter-spacing:.3em;font-size:.65rem;color:var(--gold);text-transform:uppercase}
-  .sec-head h3{font-size:2.2rem;color:var(--brown);margin-top:.3rem}
-  .sec-head .ornament{width:80px;height:1px;background:var(--gold);margin:.8rem auto 0;position:relative}
-  .sec-head .ornament::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--gold);transform:translateX(-50%) rotate(45deg)}
-  .c-card{background:#fff;border:1px solid var(--line);padding:.8rem;text-align:center;height:100%;box-shadow:0 10px 25px rgba(42,31,25,.07)}
-  .c-card:hover{box-shadow:0 35px 60px rgba(42,31,25,.25)}
-  .c-img{height:210px;overflow:hidden;background:linear-gradient(135deg,#c9b18a,#8a6f4d);transform:translateZ(25px);box-shadow:0 12px 25px rgba(0,0,0,.18)}
-  .c-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s}
-  .c-card:hover .c-img img{transform:scale(1.15)}
-  .c-card h5{font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;margin:1.1rem 0 .3rem;color:var(--brown);transform:translateZ(40px)}
-  .c-card p{font-size:.72rem;color:#7a6c5d;padding:0 .6rem;margin-bottom:.8rem;transform:translateZ(25px)}
-  .c-card .view-link{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:.6rem;transform:translateZ(35px)}
-  .c-card .view-link i{display:inline-block;transition:transform .3s}
-  .c-card:hover .view-link i{transform:translateX(6px)}
-  .c-card::before{content:"";position:absolute;inset:6px;border:1px solid transparent;transition:border-color .5s,inset .5s;pointer-events:none;z-index:4}
-  .c-card:hover::before{border-color:var(--gold-light);inset:2px}
-
-  /* ---------- Crafted band ---------- */
-  .crafted{background:var(--brown);color:#f3e9d4;padding:80px 0;text-align:center;position:relative;overflow:hidden;perspective:900px}
-  #craftedParticles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .crafted-box{position:relative;max-width:900px;margin:auto;padding:3rem 2rem 1.6rem;border:1px solid rgba(217,184,120,.55);border-top:none;z-index:2}
-  .crafted-box::before,.crafted-box::after{content:"";position:absolute;top:0;height:1px;background:rgba(217,184,120,.55);width:calc(50% - 50px)}
-  .crafted-box::before{left:0}.crafted-box::after{right:0}
-  .coin3d{position:absolute;top:-30px;left:50%;margin-left:-30px;width:60px;height:60px;transform-style:preserve-3d;animation:coinSpin 6s linear infinite}
-  .coin3d .cf{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--gold);background:var(--brown);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold);backface-visibility:hidden;box-shadow:0 0 22px rgba(217,184,120,.45)}
-  .coin3d .cf::before{content:"";position:absolute;inset:4px;border:1px solid var(--gold-light);border-radius:50%}
-  .coin3d .cb{transform:rotateY(180deg)}
-  .crafted h2{font-size:2rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.8rem}
-  .crafted p{font-size:.8rem;color:#d8c8a8;margin:0;line-height:1.8}
-
-  /* ---------- Bespoke ---------- */
-  .bespoke{padding:80px 0 60px;perspective:1400px;overflow:hidden}
-  .b-img{height:400px;overflow:hidden;background:linear-gradient(135deg,#b59a6d,#6d5436);box-shadow:0 20px 40px rgba(42,31,25,.2)}
-  .b-img:hover{box-shadow:0 40px 70px rgba(42,31,25,.35)}
-  .b-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
-  .b-img:hover img{transform:scale(1.1)}
-  .b-caption{text-align:center;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);margin-top:1.4rem}
-  .b-caption a{color:var(--brown);border-bottom:1px solid var(--gold);padding-bottom:2px}
-  .b-caption a:hover{color:var(--gold)}
-
-  /* ---------- Footer ---------- */
-  footer.site-footer{background:var(--brown);border-top:3px solid var(--gold);color:#d8c8a8;padding:50px 0 20px;font-size:.78rem}
-  footer .logo{color:#f3e9d4}
-  footer h6{font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:1rem;font-weight:600}
-  footer ul{list-style:none;padding:0;margin:0}
-  footer li{margin-bottom:.45rem}
-  footer li a{color:#d8c8a8;transition:.3s;display:inline-block}
-  footer li a:hover{color:var(--gold-light);transform:translateX(6px)}
-  .f-col{border-left:1px solid rgba(217,184,120,.25);padding-left:1.8rem}
-  .newsletter{display:flex;margin-top:.8rem}
-  .newsletter input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(217,184,120,.35);color:#fff;padding:.5rem .8rem;font-size:.75rem;outline:none;transition:.3s}
-  .newsletter input:focus{border-color:var(--gold-light);box-shadow:0 0 12px rgba(217,184,120,.35)}
-  .newsletter input::placeholder{color:#b9a888}
-  .newsletter button{background:var(--gold);border:none;color:#fff;font-size:.65rem;letter-spacing:.12em;padding:0 1.1rem;font-weight:600;transition:.3s}
-  .newsletter button:hover{background:var(--gold-light);color:var(--brown)}
-  .copy{border-top:1px solid rgba(217,184,120,.2);margin-top:2.2rem;padding-top:1.1rem;text-align:center;font-size:.68rem;color:#a99a80}
-
-  /* Back to top */
-  #toTop{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--brown);color:var(--gold-light);z-index:99;display:none;transition:.4s;box-shadow:0 10px 25px rgba(0,0,0,.3)}
-  #toTop:hover{transform:translateY(-6px) rotateY(360deg);background:var(--gold);color:#fff}
-
-  /* =========================================================
-     AUTH VIEW
-  ========================================================= */
-  .auth-top{display:flex;justify-content:space-between;align-items:center;padding:.9rem 2rem;border-bottom:1px solid var(--line);background:var(--cream)}
-  .auth-top a.back{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);transition:.3s}
-  .auth-top a.back:hover{letter-spacing:.2em}
-  .auth-top .lang{font-size:.75rem;margin-left:1.5rem;color:var(--brown)}
-  .auth-wrap{display:flex;min-height:calc(100vh - 140px);perspective:1400px}
-  .auth-left{flex:0 0 50%;max-width:50%;background:var(--brown);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#f3e9d4;overflow:hidden;padding:3rem}
-  .auth-left::before{content:"";position:absolute;inset:22px;border:1px solid rgba(217,184,120,.55);pointer-events:none;animation:borderGlow 4s ease-in-out infinite}
-  @keyframes borderGlow{50%{border-color:rgba(217,184,120,.15);box-shadow:inset 0 0 30px rgba(217,184,120,.15)}}
-  .auth-left::after{content:"";position:absolute;inset:0;background:
-    linear-gradient(45deg,transparent 48.6%,rgba(217,184,120,.16) 49%,rgba(217,184,120,.16) 49.4%,transparent 49.8%),
-    linear-gradient(-45deg,transparent 48.6%,rgba(217,184,120,.16) 49%,rgba(217,184,120,.16) 49.4%,transparent 49.8%);
-    background-size:140px 140px;animation:drift 30s linear infinite;pointer-events:none}
-  @keyframes drift{to{background-position:140px 140px}}
-  .auth-left-inner{position:relative;z-index:2;transform-style:preserve-3d;transition:transform .2s ease-out}
-  .big-coin{width:150px;height:150px;margin:0 auto 1.6rem;position:relative;transform-style:preserve-3d;animation:coinSpin 10s linear infinite}
-  .big-coin .cf{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--gold);backface-visibility:hidden;background:radial-gradient(circle,#3a2b22,#2a1f19);box-shadow:0 0 40px rgba(217,184,120,.3)}
-  .big-coin .cf::before{content:"";position:absolute;inset:10px;border:1px dashed var(--gold-light);border-radius:50%}
-  .big-coin .cb{transform:rotateY(180deg)}
-  .auth-left h2{font-size:2.8rem;letter-spacing:.08em;text-transform:uppercase;margin:0;transform:translateZ(40px)}
-  .auth-left .sub{font-size:.8rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin:.4rem 0 2.2rem}
-  .auth-left q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:#e8dcc0;display:block;max-width:340px;margin:auto}
-  .auth-left .est{position:absolute;bottom:50px;left:0;right:0;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);z-index:2;line-height:1.8}
-  .auth-left .float-shape{border-color:rgba(217,184,120,.35)}
-  .auth-right{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 2rem;background:var(--cream)}
-  .auth-box{width:100%;max-width:400px}
-  .auth-tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:2rem;position:relative}
-  .auth-tabs button{flex:1;background:none;border:none;padding:.9rem 0;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);transition:.3s}
-  .auth-tabs button.on{color:var(--brown)}
-  .tab-bar{position:absolute;bottom:-1px;left:0;width:50%;height:2px;background:var(--gold);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  .auth-box h3{font-size:2rem;text-align:center;color:var(--brown)}
-  .auth-box .lead2{font-size:.82rem;text-align:center;color:#6b5e50;margin-bottom:1.6rem}
-  .auth-box label{font-size:.8rem;font-weight:500;color:var(--brown);margin-bottom:.35rem;display:block}
-  .field{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.55rem .9rem;margin-bottom:1.1rem;position:relative;transition:.35s}
-  .field:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,137,62,.2),0 12px 20px rgba(42,31,25,.1);transform:translateY(-3px) translateZ(0)}
-  .field small{display:block;font-size:.65rem;color:#8a7c6b}
-  .field input{border:none;outline:none;width:100%;background:transparent;font-size:.85rem;color:var(--brown)}
-  .field .toggle{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--gold);cursor:pointer;user-select:none}
-  .pw-field{padding:.85rem .9rem}
-  .row-opts{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:1.3rem}
-  .row-opts a{color:var(--gold);font-style:italic}
-  .form-check-input:checked{background-color:var(--gold);border-color:var(--gold)}
-  .btn-dark-gold{width:100%;background:var(--brown);color:#fff;border:1px solid var(--gold);outline:1px solid var(--gold-light);outline-offset:3px;padding:.85rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;transition:.4s}
-  .btn-dark-gold:hover{background:var(--gold);outline-offset:6px;transform:translateY(-3px);box-shadow:0 14px 25px rgba(42,31,25,.3)}
-  .divider{display:flex;align-items:center;gap:1rem;font-size:.66rem;letter-spacing:.15em;color:#8a7c6b;text-transform:uppercase;margin:1.5rem 0}
-  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
-  .social{display:flex;gap:.8rem}
-  .social button{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.6rem;font-size:.78rem;color:var(--brown);transition:.35s}
-  .social button:hover{border-color:var(--gold);transform:translateY(-4px) rotateX(8deg);box-shadow:0 12px 20px rgba(42,31,25,.15)}
-  .switch-line{text-align:center;font-size:.8rem;margin-top:1.5rem;color:#6b5e50}
-  .switch-line a{color:var(--gold)}
-  .auth-foot{text-align:center;font-size:.72rem;padding:1rem;border-top:1px solid var(--line);color:#6b5e50;background:var(--cream)}
-  .auth-foot a{color:var(--gold);margin:0 .25rem}
-  .pane{display:none}
-  .pane.on{display:block;animation:paneIn .7s cubic-bezier(.2,.8,.2,1)}
-  @keyframes paneIn{from{opacity:0;transform:perspective(800px) rotateY(-18deg) translateX(30px)}to{opacity:1;transform:none}}
-
-  @media(max-width:991px){
-    .auth-wrap{flex-direction:column}
-    .auth-left{flex:none;max-width:100%;min-height:380px}
-    .auth-left .est{position:static;margin-top:2rem}
-    .f-col{border-left:none;padding-left:0;margin-top:1.5rem}
-    .b-img{height:320px}
-    .hero{min-height:520px}
-  }
-  @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff registration | Hotel Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #eef3f2; }
+    header { background: #12403c; color: #fff; border-bottom: 6px solid #c9a24b; }
+    .panel { background: #fff; border-top: 4px solid #12403c; }
+    .btn-hotel { background: #12403c; color: #fff; }
+    .btn-hotel:hover, .btn-hotel:focus-visible { background: #0b2c29; color: #fff; }
+  </style>
 </head>
 <body>
-
-<!-- Preloader -->
-<div id="preloader">
-  <div class="pre-coin"><div class="cf">W</div><div class="cf cb">W</div></div>
-  <div class="pre-text">Wear World</div>
-</div>
-<div id="progress"></div>
-<div class="cursor-glow" id="glow"></div>
-<button id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
-
-<!-- =====================================================
-     HOME VIEW
-===================================================== -->
-<div id="home" class="view active">
-
-  <nav class="site-nav" id="siteNav">
-    <div class="container d-flex align-items-center justify-content-between flex-wrap">
-      <a href="#" class="logo" data-go="home">
-        <div class="logo-mark"><span>W</span></div>
-        <div class="logo-text"><b>WEAR WORLD</b><small>Haute Couture</small></div>
-      </a>
-      <button class="navbar-toggler border-0 d-lg-none" data-bs-toggle="collapse" data-bs-target="#mainMenu"><i class="bi bi-list fs-2" style="color:var(--brown)"></i></button>
-      <div class="collapse navbar-collapse justify-content-between" id="mainMenu" style="flex-grow:1">
-        <ul class="navbar-nav mx-auto">
-          <li class="nav-item"><a class="nav-link" href="#collections">Collections</a></li>
-          <li class="nav-item"><a class="nav-link" href="#collections">Atelier</a></li>
-          <li class="nav-item"><a class="nav-link" href="#crafted">Couture</a></li>
-          <li class="nav-item"><a class="nav-link" href="#bespoke">The World of Wear</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-        <div class="nav-icons d-flex align-items-center">
-          <i class="bi bi-search"></i><i class="bi bi-heart"></i><i class="bi bi-bag"></i>
-          <button class="btn-signin" data-go="auth">Sign In / Register</button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <div class="hero-wrap">
-    <header class="hero" id="hero">
-      <div class="hero-bg" id="heroBg"></div>
-      <canvas id="heroParticles"></canvas>
-      <div class="hero-frame"></div>
-      <div class="hero-content" id="heroContent">
-        <h1 id="heroTitle">The Art of Global Couture</h1>
-        <h2>Autumn / Winter 2026 Collection</h2>
-        <div class="btn-wrap"><a href="#collections" class="btn-gold magnetic shimmer">Explore the Collection</a></div>
-      </div>
-      <div class="scroll-ind"></div>
-    </header>
-  </div>
-
-  <!-- Collections -->
-  <section class="collections" id="collections">
-    <div class="float-shape" style="width:70px;height:70px;left:5%;top:12%"></div>
-    <div class="float-shape" style="width:50px;height:50px;right:7%;top:20%;border-radius:50%;animation-duration:11s"></div>
-    <div class="float-shape" style="width:90px;height:90px;right:12%;bottom:6%;animation-duration:20s"></div>
+  <header class="py-4 mb-4">
     <div class="container">
-      <div class="sec-head reveal">
-        <small>Autumn / Winter 2026</small>
-        <h3 class="gold-text">The Collections</h3>
-        <div class="ornament"></div>
-      </div>
-      <div class="row g-4 justify-content-center">
-        <div class="col-md-4 reveal from-left">
-          <div class="c-card tilt3d" data-tilt="12">
-            <div class="c-img"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=70" alt="The Atelier" onerror="this.style.display='none'"></div>
-            <h5>The Atelier</h5>
-            <p>Tailored structured coats, golden embroidery details</p>
-            <a href="#" class="view-link">View Atelier <i class="bi bi-arrow-right"></i></a>
+      <h1 class="h3 mb-1">Hotel Management</h1>
+      <p class="mb-0">Register a new staff member</p>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <div class="row g-4">
+      <section class="col-lg-5">
+        <form method="post" class="panel p-4 shadow-sm">
+          <div class="mb-3">
+            <label for="full_name" class="form-label">Full name</label>
+            <input type="text" class="form-control" id="full_name" name="full_name"
+                   value="{{ form.full_name }}" minlength="3" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email"
+                   value="{{ form.email }}" required>
+          </div>
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone (10 digits)</label>
+            <input type="tel" class="form-control" id="phone" name="phone"
+                   value="{{ form.phone }}" pattern="[0-9]{10}" required>
+          </div>
+          <div class="mb-3">
+            <label for="role" class="form-label">Role</label>
+            <select class="form-select" id="role" name="role" required>
+              <option value="">Choose a role</option>
+              {% for role in roles %}
+                <option value="{{ role }}" {% if form.role == role %}selected{% endif %}>{{ role }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password (8 or more characters)</label>
+            <input type="password" class="form-control" id="password" name="password"
+                   minlength="8" required>
+          </div>
+          <div class="mb-4">
+            <label for="confirm_password" class="form-label">Confirm password</label>
+            <input type="password" class="form-control" id="confirm_password"
+                   name="confirm_password" minlength="8" required>
+          </div>
+          <button type="submit" class="btn btn-hotel w-100">Register staff member</button>
+        </form>
+      </section>
+
+      <section class="col-lg-7">
+        <div class="panel p-4 shadow-sm">
+          <h2 class="h5 mb-3">Registered staff ({{ users|length }})</h2>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th></tr>
+              </thead>
+              <tbody>
+                {% for user in users %}
+                  <tr>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.phone }}</td>
+                    <td>{{ user.role }}</td>
+                  </tr>
+                {% else %}
+                  <tr><td colspan="4" class="text-muted">No staff yet. Use the form to add the first one.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
           </div>
         </div>
-        <div class="col-md-4 reveal">
-          <div class="c-card tilt3d" data-tilt="12">
-            <div class="c-img"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=70" alt="Global Silks" onerror="this.style.display='none'"></div>
-            <h5>Global Silks</h5>
-            <p>Tailored global prints and flowing weaves</p>
-            <a href="#" class="view-link">View Atelier <i class="bi bi-arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="col-md-4 reveal from-right">
-          <div class="c-card tilt3d" data-tilt="12">
-            <div class="c-img"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=70" alt="Signature Couture" onerror="this.style.display='none'"></div>
-            <h5>Signature Couture</h5>
-            <p>Ornate bespoke gowns, golden embroidery details</p>
-            <a href="#" class="view-link">View Atelier <i class="bi bi-arrow-right"></i></a>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
-  </section>
-
-  <!-- Crafted for the world -->
-  <section class="crafted" id="crafted">
-    <canvas id="craftedParticles"></canvas>
-    <div class="container reveal">
-      <div class="crafted-box">
-        <div class="coin3d"><div class="cf">W</div><div class="cf cb">W</div></div>
-        <h2>Crafted for the World</h2>
-        <p>Timeless tailoring, global inspiration, and bespoke craftsmanship brought together in every thread.<br>Designed in our ateliers, worn across the globe.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bespoke -->
-  <section class="bespoke" id="bespoke">
-    <div class="container">
-      <div class="row g-4 justify-content-center align-items-start">
-        <div class="col-md-6 reveal from-left">
-          <div class="b-img tilt3d" data-tilt="7"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=70" alt="Tailoring" onerror="this.style.display='none'"></div>
-        </div>
-        <div class="col-md-6 reveal from-right">
-          <div class="b-img tilt3d" data-tilt="7"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=70" alt="Couture gown" onerror="this.style.display='none'"></div>
-          <p class="b-caption"><a href="#contact" class="magnetic d-inline-block">Bespoke Service — Book a Consultation</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer" id="contact">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-3 mb-3">
-          <a href="#" class="logo">
-            <div class="logo-mark"><span>W</span></div>
-            <div class="logo-text"><b>WEAR WORLD</b><small>Haute Couture</small></div>
-          </a>
-          <p class="mt-3 mb-0">A global heritage of fine tailoring.</p>
-        </div>
-        <div class="col-6 col-lg-2 f-col">
-          <h6>Collections</h6>
-          <ul><li><a href="#">Collections</a></li><li><a href="#">Atelier</a></li><li><a href="#">Couture</a></li><li><a href="#">The World of Wear</a></li></ul>
-        </div>
-        <div class="col-6 col-lg-2 f-col">
-          <h6>Atelier Services</h6>
-          <ul><li><a href="#">Bespoke Design</a></li><li><a href="#">Atelier Bookings</a></li><li><a href="#">Personal Styling</a></li><li><a href="#">Privacy Policy</a></li></ul>
-        </div>
-        <div class="col-6 col-lg-2 f-col">
-          <h6>Customer Care</h6>
-          <ul><li><a href="#">Contact</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Delivery &amp; Returns</a></li></ul>
-        </div>
-        <div class="col-lg-3 f-col">
-          <h6>Join the World of Wear</h6>
-          <small>Sign up for exclusive previews and newsletters.</small>
-          <form class="newsletter" onsubmit="event.preventDefault();this.innerHTML='<span style=\'color:#d9b878\'>Thank you for subscribing.</span>'">
-            <input type="email" placeholder="Your email address" required>
-            <button>SUBSCRIBE</button>
-          </form>
-        </div>
-      </div>
-      <div class="copy">&copy; <span class="yr"></span> WEAR WORLD. All rights reserved. Terms &amp; Privacy.</div>
-    </div>
-  </footer>
-</div>
-
-<!-- =====================================================
-     AUTH VIEW
-===================================================== -->
-<div id="auth" class="view">
-  <div class="auth-top">
-    <a href="#" class="logo" data-go="home">
-      <div class="logo-mark"><span>W</span></div>
-      <div class="logo-text"><b>WEAR WORLD</b><small>Haute Couture</small></div>
-    </a>
-    <div>
-      <a href="#" class="back" data-go="home"><i class="bi bi-arrow-left"></i> Back to Atelier</a>
-      <span class="lang">EN</span>
-    </div>
-  </div>
-
-  <div class="auth-wrap">
-    <div class="auth-left" id="authLeft">
-      <div class="float-shape" style="width:60px;height:60px;left:12%;top:14%"></div>
-      <div class="float-shape" style="width:40px;height:40px;right:14%;top:22%;border-radius:50%;animation-duration:10s"></div>
-      <div class="float-shape" style="width:80px;height:80px;right:18%;bottom:18%;animation-duration:19s"></div>
-      <div class="float-shape" style="width:35px;height:35px;left:16%;bottom:24%;animation-duration:13s"></div>
-      <div class="auth-left-inner" id="authInner">
-        <div class="big-coin"><div class="cf">W</div><div class="cf cb">W</div></div>
-        <h2>Wear World</h2>
-        <div class="sub">— Haute Couture —</div>
-        <q>Step into the world of bespoke luxury and global craftsmanship.</q>
-      </div>
-      <div class="est">Established in ateliers worldwide •<br>Autumn / Winter Collection 2026</div>
-    </div>
-
-    <div class="auth-right">
-      <div class="auth-box">
-        <div class="auth-tabs">
-          <button class="on" data-pane="signin">Sign In</button>
-          <button data-pane="signup">Create Account</button>
-          <span class="tab-bar" id="tabBar"></span>
-        </div>
-
-        <!-- Sign in -->
-        <div class="pane on" id="signin">
-          <h3>Welcome Back</h3>
-          <p class="lead2">Access your bespoke order history, tailored fittings, and early collection previews.</p>
-          <form onsubmit="event.preventDefault();authMsg(this,'Welcome back to Wear World.')">
-            <label>Email Address</label>
-            <div class="field"><small>Enter your email</small><input type="email" placeholder="client@wearworld.com" required></div>
-            <label>Password</label>
-            <div class="field pw-field"><input type="password" placeholder="••••••••••" required><span class="toggle">Show</span></div>
-            <div class="row-opts">
-              <div class="form-check m-0"><input class="form-check-input" type="checkbox" id="rem"><label class="form-check-label" for="rem" style="font-weight:400">Remember this device</label></div>
-              <a href="#">Forgot password?</a>
-            </div>
-            <button class="btn-dark-gold shimmer">Sign in to your account &nbsp;<i class="bi bi-arrow-right"></i></button>
-            <div class="msg text-center mt-3 small" style="color:var(--gold)"></div>
-          </form>
-          <div class="divider">Or continue with</div>
-          <div class="social">
-            <button><i class="bi bi-google" style="color:#ea4335"></i>&nbsp; Continue with Google</button>
-            <button><i class="bi bi-apple"></i>&nbsp; Continue with Apple</button>
-          </div>
-          <p class="switch-line">New to Wear World? <a href="#" data-pane-link="signup">Create an Account</a></p>
-        </div>
-
-        <!-- Sign up -->
-        <div class="pane" id="signup">
-          <h3>Join Wear World</h3>
-          <p class="lead2">Create your account to book fittings, save favourites and receive private previews.</p>
-          <form onsubmit="event.preventDefault();authMsg(this,'Your account has been created.')">
-            <label>Full Name</label>
-            <div class="field"><small>Your name</small><input type="text" placeholder="Full name" required></div>
-            <label>Email Address</label>
-            <div class="field"><small>Enter your email</small><input type="email" placeholder="you@example.com" required></div>
-            <label>Password</label>
-            <div class="field pw-field"><input type="password" placeholder="Create a password" required minlength="6"><span class="toggle">Show</span></div>
-            <button class="btn-dark-gold shimmer mt-2">Create my account &nbsp;<i class="bi bi-arrow-right"></i></button>
-            <div class="msg text-center mt-3 small" style="color:var(--gold)"></div>
-          </form>
-          <p class="switch-line">Already a client? <a href="#" data-pane-link="signin">Sign In</a></p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="auth-foot">&copy; <span class="yr"></span> WEAR WORLD. All rights reserved. <a href="#">Terms of Service</a> • <a href="#">Privacy Policy</a> • <a href="#">Atelier Assistance</a></div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Year
-  document.querySelectorAll('.yr').forEach(e => e.textContent = new Date().getFullYear());
-
-  // Preloader
-  addEventListener('load', () => setTimeout(() => document.getElementById('preloader').classList.add('hide'), 1300));
-
-  // ---------- View switching ----------
-  function show(id){
-    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
-    scrollTo({top:0});
-    if(id === 'home'){ observeReveals(); sizeCanvases(); }
-    if(id === 'auth'){ moveTabBar(); }
-  }
-  document.querySelectorAll('[data-go]').forEach(el =>
-    el.addEventListener('click', e => { e.preventDefault(); show(el.dataset.go); }));
-
-  // ---------- Auth tabs ----------
-  function moveTabBar(){
-    const on = document.querySelector('.auth-tabs button.on');
-    const idx = [...document.querySelectorAll('.auth-tabs button')].indexOf(on);
-    document.getElementById('tabBar').style.transform = `translateX(${idx * 100}%)`;
-  }
-  function pane(name){
-    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === name));
-    document.querySelectorAll('.auth-tabs button').forEach(b => b.classList.toggle('on', b.dataset.pane === name));
-    moveTabBar();
-  }
-  document.querySelectorAll('.auth-tabs button').forEach(b => b.addEventListener('click', () => pane(b.dataset.pane)));
-  document.querySelectorAll('[data-pane-link]').forEach(a =>
-    a.addEventListener('click', e => { e.preventDefault(); pane(a.dataset.paneLink); }));
-
-  document.querySelectorAll('.toggle').forEach(t => t.addEventListener('click', () => {
-    const input = t.parentElement.querySelector('input');
-    const hidden = input.type === 'password';
-    input.type = hidden ? 'text' : 'password';
-    t.textContent = hidden ? 'Hide' : 'Show';
-  }));
-  function authMsg(form, text){
-    form.querySelector('.msg').innerHTML = '<i class="bi bi-check-circle-fill"></i> ' + text;
-  }
-
-  // ---------- Hero title: split letters for 3D reveal ----------
-  (function(){
-    const h = document.getElementById('heroTitle');
-    const text = h.textContent.trim();
-    h.setAttribute('aria-label', text);
-    h.innerHTML = '';
-    [...text].forEach((c, i) => {
-      const s = document.createElement('span');
-      if(c === ' '){ s.className = 'sp'; }
-      else { s.className = 'ch'; s.textContent = c; s.style.animationDelay = (1.4 + i * 0.045) + 's'; }
-      s.setAttribute('aria-hidden', 'true');
-      h.appendChild(s);
-    });
-  })();
-
-  // ---------- Scroll: nav shadow, progress, back-to-top, hero parallax ----------
-  const nav = document.getElementById('siteNav');
-  const bar = document.getElementById('progress');
-  const toTop = document.getElementById('toTop');
-  const heroBg = document.getElementById('heroBg');
-  addEventListener('scroll', () => {
-    nav.classList.toggle('shadow-on', scrollY > 20);
-    const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (scrollY / h * 100) + '%';
-    toTop.style.display = scrollY > 500 ? 'block' : 'none';
-    if(!reduce && scrollY < 900) heroBg.style.transform = `translateY(${scrollY * 0.3}px) scale(1.12)`;
-  }, {passive:true});
-  toTop.onclick = () => scrollTo({top:0, behavior:'smooth'});
-
-  // ---------- Reveal on scroll ----------
-  let io;
-  function observeReveals(){
-    if(io) io.disconnect();
-    io = new IntersectionObserver(entries => {
-      entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('show'); io.unobserve(en.target); } });
-    }, {threshold:.15});
-    document.querySelectorAll('#home .reveal:not(.show)').forEach((el, i) => {
-      el.style.transitionDelay = (i % 3) * 0.14 + 's';
-      io.observe(el);
-    });
-  }
-  observeReveals();
-
-  // ---------- 3D tilt with glare ----------
-  document.querySelectorAll('.tilt3d').forEach(el => {
-    const max = +el.dataset.tilt || 10;
-    const glare = document.createElement('div'); glare.className = 'glare'; el.appendChild(glare);
-    el.addEventListener('mousemove', e => {
-      if(reduce) return;
-      el.classList.remove('leaving');
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      el.style.transform = `perspective(1000px) rotateX(${(.5 - y) * max * 2}deg) rotateY(${(x - .5) * max * 2}deg) scale3d(1.03,1.03,1.03)`;
-      glare.style.background = `radial-gradient(circle at ${x*100}% ${y*100}%, rgba(255,255,255,.45), transparent 55%)`;
-    });
-    el.addEventListener('mouseleave', () => {
-      el.classList.add('leaving');
-      el.style.transform = '';
-    });
-  });
-
-  // ---------- Hero mouse 3D depth ----------
-  const hero = document.getElementById('hero'), heroContent = document.getElementById('heroContent');
-  hero.addEventListener('mousemove', e => {
-    if(reduce) return;
-    const r = hero.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    heroContent.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
-  });
-  hero.addEventListener('mouseleave', () => heroContent.style.transform = '');
-
-  // ---------- Auth left 3D depth ----------
-  const authLeft = document.getElementById('authLeft'), authInner = document.getElementById('authInner');
-  authLeft.addEventListener('mousemove', e => {
-    if(reduce) return;
-    const r = authLeft.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    authInner.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 12}deg)`;
-  });
-  authLeft.addEventListener('mouseleave', () => authInner.style.transform = '');
-
-  // ---------- Magnetic buttons ----------
-  document.querySelectorAll('.magnetic').forEach(m => {
-    m.addEventListener('mousemove', e => {
-      if(reduce) return;
-      const r = m.getBoundingClientRect();
-      m.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .25}px, ${(e.clientY - r.top - r.height/2) * .35}px)`;
-    });
-    m.addEventListener('mouseleave', () => m.style.transform = '');
-  });
-
-  // ---------- Cursor glow ----------
-  const glow = document.getElementById('glow');
-  let gx = 0, gy = 0, tx = 0, ty = 0;
-  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; glow.style.opacity = 1; });
-  (function follow(){
-    gx += (tx - gx) * .12; gy += (ty - gy) * .12;
-    glow.style.left = gx + 'px'; glow.style.top = gy + 'px';
-    requestAnimationFrame(follow);
-  })();
-
-  // ---------- Gold dust particles ----------
-  function particles(canvas, count){
-    const ctx = canvas.getContext('2d');
-    let W, H;
-    const pts = [];
-    function size(){ W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
-    size();
-    canvas._resize = size;
-    for(let i = 0; i < count; i++) pts.push({
-      x: Math.random() * (W || 800), y: Math.random() * (H || 600),
-      r: Math.random() * 2 + .4, vy: -(Math.random() * .4 + .1), vx: (Math.random() - .5) * .25,
-      a: Math.random() * Math.PI * 2, s: Math.random() * .03 + .01
-    });
-    (function draw(){
-      if(canvas.offsetParent !== null){
-        ctx.clearRect(0, 0, W, H);
-        pts.forEach(p => {
-          p.x += p.vx + Math.sin(p.a) * .3; p.y += p.vy; p.a += p.s;
-          if(p.y < -5){ p.y = H + 5; p.x = Math.random() * W; }
-          const tw = .4 + Math.abs(Math.sin(p.a)) * .6;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
-          ctx.fillStyle = `rgba(230,195,120,${tw})`;
-          ctx.shadowColor = 'rgba(230,195,120,.9)'; ctx.shadowBlur = 8;
-          ctx.fill();
-        });
-      }
-      requestAnimationFrame(draw);
-    })();
-  }
-  const canvases = [document.getElementById('heroParticles'), document.getElementById('craftedParticles')];
-  if(!reduce){ particles(canvases[0], 55); particles(canvases[1], 40); }
-  function sizeCanvases(){ canvases.forEach(c => c._resize && c._resize()); }
-  addEventListener('resize', sizeCanvases);
-</script>
+  </main>
 </body>
 </html>
